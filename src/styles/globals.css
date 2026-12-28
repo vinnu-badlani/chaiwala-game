@@ -62,3 +62,6 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 /* The bill */
 .bill { background: #fffaf0; color: #3a1a10; --z: 9px; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%; }
 @media (prefers-reduced-motion: reduce) { .throb, .wiggle, .vignette, .bob { animation: none; } }
+
+/* An unfilled ad leaves no blank iframe behind. */
+ins.adsbygoogle[data-ad-status='unfilled'] { display: none !important; }

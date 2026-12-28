@@ -20,6 +20,8 @@ export const ICONS: Record<string, ReactNode> = {
   pour: <S><path d="M4 7h16l-3 9H7Z" fill="#dfe5ea" stroke={O} strokeWidth="2" /><path d="M20 8c5 0 5 4 5 9" stroke="#c47a3a" strokeWidth="3.500" /><path d="M20 20h10l-1.500 9h-7Z" fill="#c47a3a" stroke={O} strokeWidth="2" /></S>,
   dump: <S><path d="M7 10h18l-2 18H9Z" fill="#9aa1a8" stroke={O} strokeWidth="2" /><path d="M4 10h24M12 10V6h8v4M13 15v8M19 15v8" stroke={O} strokeWidth="2" /></S>,
   biscuit: <S><circle cx="16" cy="16" r="12" fill="#e8a94f" stroke={O} strokeWidth="2" /><circle cx="16" cy="16" r="7.5" stroke="#b9772a" strokeWidth="1.8" /><circle cx="13" cy="14" r="1.3" fill={O} /><circle cx="19" cy="14" r="1.3" fill={O} /><circle cx="16" cy="19" r="1.3" fill={O} /></S>,
+  expand: <S><path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" stroke="currentColor" strokeWidth="3.6" /></S>,
+  shrink: <S><path d="M12 5v7H5M27 12h-7V5M20 27v-7h7M5 20h7v7" stroke="currentColor" strokeWidth="3.6" /></S>,
   gear: <S><circle cx="16" cy="16" r="9" stroke="currentColor" strokeWidth="5" /><path d="M16 2v5M16 25v5M2 16h5M25 16h5M6 6l4 4M22 22l4 4M26 6l-4 4M10 22l-4 4" stroke="currentColor" strokeWidth="3.6" /></S>,
   coin: <S><circle cx="16" cy="16" r="12" fill="#ffcf33" stroke={O} strokeWidth="2" /><path d="M11 10h10M11 14h10M12 10h3a4 4 0 0 1 0 8h-3l7 6" stroke={O} strokeWidth="2" /></S>,
   pause: <S><path d="M10 7v18M22 7v18" stroke="currentColor" strokeWidth="5" /></S>,

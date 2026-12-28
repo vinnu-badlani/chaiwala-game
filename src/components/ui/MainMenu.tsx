@@ -7,6 +7,7 @@ import { CHALLENGES, MODES } from '../../app/modes';
 import type { ModeId } from '../../game/mechanics/types';
 import { Toggles } from './Toggles';
 import { Icon } from './Icons';
+import { AdSlot } from './AdSlot';
 import { TapriBook, type Page } from './TapriBook';
 
 export function MainMenu({ onPlay, onHelp }: { onPlay: (m: ModeId) => void; onHelp: () => void }) {
@@ -16,17 +17,19 @@ export function MainMenu({ onPlay, onHelp }: { onPlay: (m: ModeId) => void; onHe
   const [page, setPage] = useState<Page | null>(null);
   const best = save.best.classic ?? 0;
   const side = kind !== 'portrait';
+  // Only where there is clear room away from the buttons.
+  const [roomForAd] = useState(() => innerWidth >= 1100 && innerHeight >= 650);
   return (
     <div className={`absolute inset-0 z-10 flex ${side ? 'items-center' : 'flex-col justify-between'}`} style={{ padding: 'max(18px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left))', background: side ? 'linear-gradient(90deg, rgb(74 15 31 / .82), rgb(74 15 31 / .5) 38%, transparent 58%)' : 'linear-gradient(rgb(74 15 31 / .72), transparent 34%, transparent 58%, rgb(74 15 31 / .82))' }}>
       <div className={side ? `flex flex-col ${kind === 'landscape' ? 'gap-3 pl-3' : 'gap-7 pl-[5vw]'}` : 'contents'}>
         <motion.div initial={{ y: -50, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 160, damping: 15 }} className={side ? '' : 'pt-4 text-center'}>
-          <h1 className="title m-0" style={{ fontSize: kind === 'landscape' ? 46 : side ? 'min(9.4vw, 17vh, 136px)' : 'clamp(50px, 15.2vw, 110px)' }}>{side ? <>Chai<br />Wala<br />Rush</> : <>Chai Wala<br />Rush</>}</h1>
+          <h1 className="title m-0" style={{ fontSize: kind === 'landscape' ? 46 : side ? 'min(9.4vw, 17vh, 136px)' : 'clamp(50px, 15.2vw, 110px)' }}>{side ? <>Chai <br />Wala <br />Rush</> : <>Chai Wala <br />Rush</>}</h1>
           <p className={`mb-0 mt-5 font-extrabold leading-tight ${kind === 'landscape' ? 'mt-3 text-[16px]' : 'text-[clamp(18px,2vw,25px)]'}`}>60 Seconds. Unlimited Chai.</p>
         </motion.div>
 
-        <motion.div initial={{ y: 50, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.12, type: 'spring', stiffness: 160, damping: 17 }} className={`flex flex-col gap-3 ${side ? 'w-[min(430px,44vw)]' : 'mx-auto w-full max-w-[460px]'}`}>
+        <motion.div initial={{ y: 50, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.12, type: 'spring', stiffness: 160, damping: 17 }} className={`flex flex-col ${kind === 'landscape' ? 'gap-2' : 'gap-3'} ${side ? 'w-[min(430px,44vw)]' : 'mx-auto w-full max-w-[460px]'}`}>
           <button type="button" data-testid="play" onClick={() => { audio.click(); onPlay('classic'); }} className={`btn-play press font-display w-full rounded-[26px] leading-none text-white ${kind === 'landscape' ? 'py-3 text-[34px]' : 'py-5 text-[46px]'}`}>Play Now</button>
-          <div className="grid grid-cols-2 gap-3">
+          <div className={`grid ${kind === 'landscape' ? 'grid-cols-4 gap-2 [&>button]:!px-1 [&>button]:!py-1.5 [&>button]:!text-[13px] [&>button]:leading-tight' : 'grid-cols-2 gap-3'}`}>
             <button type="button" data-testid="help" onClick={() => { audio.click(); onHelp(); }} className="btn-side press rounded-2xl border-0 py-2.5 text-[18px] font-extrabold">How to Play</button>
             <button type="button" data-testid="modes" onClick={() => { audio.click(); setModes(true); }} className="btn-side press rounded-2xl border-0 py-2.5 text-[18px] font-extrabold">Game Modes</button>
             {([['scores', 'High Scores'], ['book', 'Tapri Book']] as const).map(([id, name]) => (
@@ -38,14 +41,20 @@ export function MainMenu({ onPlay, onHelp }: { onPlay: (m: ModeId) => void; onHe
               <Icon name="star" className="text-[38px]" />
               <div><div className="text-[14px]">Best Score</div><div className="font-display text-[26px] leading-none" data-testid="best">{best.toLocaleString('en-IN')}</div></div>
             </div>
-            {save.games > 0 && kind !== 'landscape' && <div className="text-right text-[14px] font-extrabold leading-snug">{save.chai.toLocaleString('en-IN')} chai served<br />₹{save.coins.toLocaleString('en-IN')} kamaaye</div>}
+            {save.games > 0 && kind !== 'landscape' && innerWidth >= 480 && <div className="text-right text-[14px] font-extrabold leading-snug">{save.chai.toLocaleString('en-IN')} chai served<br />₹{save.coins.toLocaleString('en-IN')} kamaaye</div>}
             <div className="flex gap-2">
               <Toggles />
               <button type="button" data-testid="settings" aria-label="Settings" onClick={() => { audio.click(); setPage('settings'); }} className="press grid h-12 w-12 place-items-center rounded-2xl border-0 bg-malai text-[26px] text-maroon" style={{ boxShadow: '0 4px 0 rgb(43 9 19 / .5)' }}><Icon name="gear" /></button>
             </div>
           </div>
+          <nav aria-label="More" className={`flex justify-center gap-4 text-[13px] font-extrabold leading-none ${kind === 'landscape' ? '-mt-1' : ''}`}>
+            <a href="/how-to-play/" className="text-malai underline">Game guide</a>
+            <a href="https://playfuddu.in/" className="text-malai underline">More games on PlayFuddu</a>
+          </nav>
         </motion.div>
       </div>
+
+      {roomForAd && kind === 'desktop' && <AdSlot unit="main" height={90} className="absolute bottom-4 right-6 w-[min(728px,48vw)]" />}
 
       <AnimatePresence>
         {page && <TapriBook key="book" page={page} onPage={setPage} onClose={() => setPage(null)} />}

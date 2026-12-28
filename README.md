@@ -48,6 +48,8 @@ One pot fills four cutting glasses (a full glass uses two). You can keep adding 
 | B | Give a biscuit | | |
 | A E M | Adrak, elaichi, masala | P or Esc | Pause |
 
+**Full screen:** tap the corner-arrows button on the menu or pause screen. iPhone Safari does not allow this, so there use Share > Add to Home Screen.
+
 Drag and drop also works: ingredient to pot, glass to customer.
 
 ## The 60 seconds

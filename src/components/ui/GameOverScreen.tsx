@@ -5,6 +5,7 @@ import { useLayout } from '../../hooks/useLayout';
 import { tierFor } from '../../game/mechanics/ScoringSystem';
 import { engine } from '../../game/instance';
 import { LEVELS } from '../../game/mechanics/config';
+import { AdSlot } from './AdSlot';
 import { MODES } from '../../app/modes';
 import type { RoundResult } from '../../game/engine';
 
@@ -17,6 +18,8 @@ export function GameOverScreen({ onAgain, onMenu }: { onAgain: () => void; onMen
   const kind = useLayout((l) => l.kind);
   const [shared, setShared] = useState<string | null>(null);
   const [armed, setArmed] = useState(false);
+  const [adReady, setAdReady] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setAdReady(true), 1500); return () => clearTimeout(t); }, []);
   const box = useRef<HTMLTextAreaElement>(null);
   // Fast tappers are still tapping when the round ends, so buttons wake up a beat later.
   useEffect(() => { const t = setTimeout(() => setArmed(true), 650); return () => clearTimeout(t); }, []);
@@ -44,7 +47,7 @@ export function GameOverScreen({ onAgain, onMenu }: { onAgain: () => void; onMen
   const wide = kind === 'landscape';
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="absolute inset-0 z-40 overflow-auto bg-raat/60 p-3" role="dialog" aria-label="Round over" data-testid="over">
-      <div className="grid min-h-full place-items-center">
+      <div className="flex min-h-full flex-col items-center justify-center">
         <div className={`flex w-full ${wide ? 'max-w-[760px] items-center gap-5' : 'max-w-[400px] flex-col gap-4'}`} style={{ pointerEvents: armed ? 'auto' : 'none' }}>
           <motion.div initial={{ y: -420, rotate: -7 }} animate={{ y: 0, rotate: -1.2 }} transition={{ type: 'spring', stiffness: 130, damping: 15 }} className="bill relative flex-1 px-5 pb-6 pt-4">
             <div className="flex items-baseline justify-between text-[15px] font-extrabold"><span>Tapri ka Hisaab</span><span>{MODES[r.mode].name}{r.level !== 'normal' && ` · ${LEVELS[r.level].name}`}</span></div>
@@ -71,6 +74,8 @@ export function GameOverScreen({ onAgain, onMenu }: { onAgain: () => void; onMen
             {shared === 'manual' ? <textarea ref={box} readOnly value={shareText(r)} rows={3} className="w-full rounded-xl border-0 bg-malai p-2 text-[16px] text-maroon" aria-label="Copy this text" /> : shared && <p className="m-0 text-center text-[16px] font-extrabold" role="status">{shared}</p>}
           </motion.div>
         </div>
+        {/* Well below the buttons, and only after the last excited taps of the round are over. */}
+        <div className="mt-8 w-full max-w-[728px] shrink-0" style={{ height: 100 }}>{adReady && <AdSlot unit="game" height={100} />}</div>
       </div>
     </motion.div>
   );

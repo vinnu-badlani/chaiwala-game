@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chaiwala.playfuddu.in/sitemap.xml
