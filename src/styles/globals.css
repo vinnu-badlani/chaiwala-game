@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+@import '@fontsource/shrikhand/latin-400.css';
+@import '@fontsource/baloo-2/latin-600.css';
+@import '@fontsource/baloo-2/latin-800.css';
+@import '@fontsource/baloo-2/latin-ext-800.css';
+@import '@fontsource/baloo-2/devanagari-800.css';
+
+@theme {
+  --font-display: 'Shrikhand', 'Baloo 2', serif;
+  --font-body: 'Baloo 2', system-ui, sans-serif;
+  --color-haldi: #ffb703;
+  --color-gulabi: #e5186e;
+  --color-mor: #00897b;
+  --color-malai: #fff4dc;
+  --color-maroon: #4a0f1f;
+  --color-raat: #2b0913;
+  --color-chai: #8a4b22;
+  --color-laal: #d62828;
+  --color-hara: #0c7a43;
+}
+
+@layer base {
+* { -webkit-tap-highlight-color: transparent; }
+html, body, #root { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+body {
+  font-family: var(--font-body); font-weight: 600; color: var(--color-malai); background: #ffb877;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation;
+}
+button { font: inherit; color: inherit; touch-action: manipulation; cursor: pointer; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+}
+
+@layer components {
+/* Enamel tapri board: maroon plate, haldi rim. */
+.board { background: var(--color-maroon); border: 3px solid var(--color-haldi); box-shadow: 0 4px 0 var(--color-raat), 0 10px 24px rgb(43 9 19 / .35); }
+.press { transition: transform .09s, filter .09s; }
+.press:active { transform: translateY(4px) scale(.97); filter: brightness(1.12); }
+.btn-play { background: var(--color-gulabi); border: 4px solid var(--color-haldi); box-shadow: 0 8px 0 #8d0b41, 0 18px 34px rgb(74 15 31 / .45); }
+.btn-side { background: var(--color-malai); color: var(--color-maroon); box-shadow: 0 5px 0 #c99a5c; }
+.title { font-family: var(--font-display); line-height: .86; color: var(--color-haldi); text-shadow: 0 2px 0 #c07800, 2px 4px 0 var(--color-gulabi), 4px 7px 0 var(--color-gulabi), 6px 10px 0 var(--color-maroon); }
+.pop-text { font-family: var(--font-display); color: var(--color-haldi); text-shadow: 0 0 1px var(--color-maroon), 2px 2px 0 var(--color-gulabi), 4px 5px 0 var(--color-maroon); }
+.tile { position: relative; border-radius: 16px; background: var(--color-malai); color: var(--color-maroon); box-shadow: 0 4px 0 #c99a5c; touch-action: none; }
+.tile:active, .tile[data-hit='1'] { transform: translateY(3px) scale(.95); background: #fff; }
+.tail::after { content: ''; position: absolute; left: 50%; bottom: -9px; margin-left: -8px; border: 8px solid transparent; border-top-color: var(--card, #fff4dc); border-bottom: 0; }
+
+}
+
+@keyframes pulse-ring { 0% { box-shadow: 0 4px 0 #c99a5c, 0 0 0 0 rgb(229 24 110 / .85); } 100% { box-shadow: 0 4px 0 #c99a5c, 0 0 0 16px rgb(229 24 110 / 0); } }
+.hint { animation: pulse-ring .8s infinite; }
+@keyframes throb { 50% { transform: scale(1.09); } }
+.throb { animation: throb .5s infinite; }
+@keyframes wiggle { 0%, 100% { rotate: -1.6deg; } 50% { rotate: 1.6deg; } }
+.wiggle { animation: wiggle .16s infinite; }
+@keyframes bob { 50% { translate: 0 -10px; } }
+.bob { animation: bob .7s ease-in-out infinite; }
+.vignette { box-shadow: inset 0 0 90px 24px rgb(214 40 40 / .62); animation: vig .5s infinite alternate; }
+@keyframes vig { to { opacity: .45; } }
+.calm .vignette, .calm .throb, .calm .wiggle, .calm .hint { animation: none; }
+.calm .hint { outline: 4px solid var(--color-gulabi); }
+
+/* The bill */
+.bill { background: #fffaf0; color: #3a1a10; --z: 9px; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%; }
+@media (prefers-reduced-motion: reduce) { .throb, .wiggle, .vignette, .bob { animation: none; } }
